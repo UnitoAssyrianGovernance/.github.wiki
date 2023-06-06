@@ -72,3 +72,8 @@ Another thing to note is that in Zertal 2004, 2008, and Zertal-Mirkam 2016, not 
 # How to use the raster repository
 
 Until kart provides full support for raster data (https://github.com/koordinates/kart/issues/794), the repository host a geopackage with all the raster data inside. In order to use them simply clone the repo using this command in the terminal `git clone https://github.com/UnitoAssyrianGovernance/GISRasters.git` or download the gpkg from [this link](https://github.com/UnitoAssyrianGovernance/GISRasters/raw/main/rasters.gpkg).
+
+# Elevation Data
+
+We also processed elevation data for our research area. In particular, we used [Nasadem2020](https://lpdaac.usgs.gov/products/nasadem_hgtv001/), an improvement over SRTM dem. All the specifications are the same as the [SRTM 1 Arc-Second Global](https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm-1?qt-science_center_objects=0#qt-science_center_objects).
+We processed a DEM and an Hillshade. Due to their size  (~450MB for DEM and ~250MB) we will not host these on github, to avoid forcing people to use git lfs. For the moment they are hosted on fighsare and accessible with [this private link](https://figshare.com/s/13f631d50eee121c4126).
