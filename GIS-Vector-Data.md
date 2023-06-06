@@ -1,12 +1,118 @@
 # Structure of the geopackage
 
-The geopackage is structured with a main layer (the archaeological sites) with fields which gather data from background tables in the same geopackage (see below), plus some additional layers for cultural, physical and archaeological elements. 
+The geopackage is structured with a main layer (the archaeological sites) with fields which gather data from background tables in the same geopackage (see below), plus some additional layers for cultural, physical and archaeological elements.
 
-Here is a list of layers present in the geopackage with a short desciption (for the nomenclature see the respectice wiki page):
+Here is a list of layers present in the geopackage with a short description (for the nomenclature see the respectice wiki page):
 
-- 
+- **Archaeological data**
+  
+  - `archaeo_sites` - Point layer - Main layer with archaeological sites
+  
+  - `archae_survey_areas` - Polygon layer - Limits of survey areas digitized from the[ georeferenced raster maps](https://github.com/UnitoAssyrianGovernance/.github/wiki/GIS-Raster-Data#details-of-survey-maps).
+  
+  - `archaeo_locationquality (table)`- Description of the location quality keys
+  
+  - `archaeo_periodisation (table)`- Archaeological periods and labels. Starting and Ending date are provided as BC ad BP. A Source field show the reference for the dating.
+  
+  - `archaeo_references (table)`- A list of references from where we gathered information on the archaeological sites.
+  
+  - `archaeo_sitemorphology (table)` - Description of site morphology.
+  
+  - `archaeo_sitetype (table)` - Description of site typology.
+  
+  - `archaeo_sizequality (table)` - Description of size quality keys.
+  
+  - `archaeo_status (table)` - Description of site status (excavated, surveyed, etc.).
+  
+  - `context_administration (table)` - List of administrative divisions for site geographic information (gathered from basemaps layer below).
+
+- **Basemap data** (Unless otherwise stated, all these layers are gathered from [Natural Earth](https://www.naturalearthdata.com/), please see the respective page for a more accurate description)
+  
+  - `basemap_ne_10m_admin_0_countries` - Polygon layer - Political boundaries (*de facto*).
+  
+  - `basemap_ne_10m_admin_0_disputed_areas` - Polygon layer -Disputed areas (see [Natural Earth - Disputed boundaries policy](https://www.naturalearthdata.com/about/disputed-boundaries-policy/)).
+  
+  - `basemap_ne_10m_admin_1_states_provinces` - Polygon layer -Internal administrative division.
+  
+  - `basemap_ne_10m_lakes` - Polygon layer -Natural and artificial lakes.
+  
+  - `basemap_ne_10m_ocean` - Polygon layer -Ocean polygons.
+  
+  - `basemap_ne_10m_populated_places` - Point layer - Cities and towns.
+  
+  - `basemap_ne_10m_rivers_lake_centerlines` - Line layer - Rivers.
+  
+  - `context_project_boundaries` - Polygon layer - Boundaries of research project.
+
+## Why so many tables?
+
+GIS have the capabilities of working as relational databases. While not a 1:1 replacement, most of the features can be replicated using a main layer and a series of tabular data. One major issues in sharing spatial data is the lack of metadata and field descriptions. Using separate tables we can provide more information on our workflow, namings, etc. while also keeping our main layer uncluttered and with only relevant information.  In our case, this is done using [QGIS customisable field widgets](https://docs.qgis.org/3.28/en/docs/user_manual/working_with_vector/vector_properties.html#configure-the-field-behavior). Since these widgets are part of a layer style properties, they can be saved inside the source database (our geopackage) and shared as they are, so that no information is lost.
+
+
 
 # Main Layer table structure
+
+This is a detailed description of fields inside the `archaeo_sites` layer. In bold are the groupings (this a feature of QGIS that allows the editing of the UI in form view, for more details see e.g. the [Training Manual](https://docs.qgis.org/latest/en/docs/training_manual/create_vector_data/forms.html) or [the User Manual](https://docs.qgis.org/3.28/en/docs/user_manual/working_with_vector/vector_properties.html#attributes-form-properties)).
+  
+- **General Info**
+  
+  - fid (numeric): unique identifier for the site.
+
+  - Name (character): name of the archaeological site.
+
+  - NameAlt (character): alternative name of the archaeological site.
+
+  - AncientName (character): ancient name of the site (if known).
+
+  - State (character): in which state is the site located (from `basemap_ne_10m_admin_0_countries` and `basemap_ne_10m_admin_0_disputed_areas`tables).
+
+  - Province (character): in which province is the site located (from `basemap_ne_10m_admin_1_states_provinces` table).
+
+  - Notes (character): Notes field.
+
+- **Archaeological Info**
+
+  - Type (character): typology of archaeological site (from `archaeo_sitetype` table).
+
+  - Morphology (character): morphology of archaeological site (from `archaeo_sitemorphology`) .
+
+  - Period (character): the cultural period to each site-phase belongs (from `archaeo_periodisation` table).
+
+  - StartDate (numeric): approximate start date for the cultural period expressed in absolute calendric years (automatic from `archaeo_periodisation` table). 
+
+  - EndDate (numeric): approximate end date for the cultural period expressed in absolute calendric years (automatic from `archaeo_periodisation` table).
+
+  - ArcheoStatus (character): status of the archaeological site (from `archaeo_status` table).
+
+- **Geospatial Info**
+
+  - Longitude (numeric): unprojected WGS84 eastings.
+
+  - Latitude (numeric): unprojected WGS84 northings.
+
+  - Northing (numeric): projected coordinates (WGS 84 / UTM zone 36 N). 
+
+  - Easting (numeric): (WGS 84 / UTM zone 36 N).
+
+  - LocQual (character): scale defining the accuracy of the spatial coordinates (from `archaeo_locationquality ` table).
+
+  - SizeHA (numeric): estimated site size for each cultural period
+
+  - SizeQual (character): scale defining the quality of the estimated site size (from `archaeo_sizequality` table)
+
+  - SiteHeight (numeric): height of archaeological site.
+
+- **References**
+
+  - Source (character): publication from which the settlements data have been collected (from `archaeo_references` table). 
+
+  - Pages (character): pages of the main source.
+
+  - Source_id: unique identifier for the site in the original publication. 
+
+  - DAAHL_link (character) : link to DAAHL record for the site (if present).
+  
+  
 
 # How to use the vector kart repository
 
