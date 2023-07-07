@@ -172,6 +172,10 @@ kart clone https://github.com/UnitoAssyrianGovernance/GISVectors.git MyNewFolder
 
 As long as you have kart installed, the plugin can also take care of creating a new repo, cloning an existing one (i.e. the steps we did above), etc. The plugin has an excellent documentation with substantial graphical examples, so we link to the [official docs](https://github.com/koordinates/kart-qgis-plugin/blob/main/docs/index.md) instead of rewriting our own. 
 
+### Addendum - creating new layers with kart
+
+Since version `0.12.3` kart provides the command `kart add-dataset` in order to track layers in the kart repo, but that were not imported through `kart import`. This command is mentioned in a [github issue](https://github.com/koordinates/kart/issues/830), but it is not documented yet in the official documentation at the time of writing (2023-07-07), thus we put here a quick reference to document its existence. This command is useful when we are creating a new layer through QGIS "Save as.." dialogue. If we create a new layer in QGIS, and save it inside our kart geopackage (the working copy), this will not be automatically tracked by kart. However, the layer will appear as untracked when running the command `kart status --list-untracked-tables`. After this, we can just run `kart add-dataset TABLE-NAME` to make kart track this layer too. Note that this also works for the layer styles when saved to the source geopackage: these are usually saved in a `layer_styles` table inside the geopackage. We can run `kart add-dataset layer_styles` to track any changes to the layer styles.[^1]
+
 # Milestones
 
 - 0.1
@@ -180,3 +184,5 @@ As long as you have kart installed, the plugin can also take care of creating a 
   - Site database is completed with all the data necessary for further analyses
 - 1.0
   - Site database is ready for publication
+
+[^1]: Note that currently due to a small mishandling of layer_styles schema by QGIS, if your layer name is longer than 30 characters and your style is named with the same name as the layer, you will incur into an error when trying to run `kart add-dataset layer_styles`. As explained [in this issue](https://github.com/koordinates/kart/issues/873), this is not a kart bug. I would then recommend keeping the layer style name below 30 characters to avoid issues. 
