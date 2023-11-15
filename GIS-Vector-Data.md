@@ -214,7 +214,7 @@ As long as you have kart installed, the plugin can also take care of creating a 
 
 ### Addendum - creating new layers with kart
 
-In QGIS, new layers can be safely added to the kart geopackage using the `New Geopackage Layer` button ![Button](/images/new_geopackage_layer.png).
+In QGIS, new layers can be safely added to the kart geopackage using the `New Geopackage Layer` button ![Button](https://github.com/UnitoAssyrianGovernance/.github/blob/main/wiki_img/new_geopackage_layer.png).
 However, this layer will not be automatically tracked by kart, which needs to be told manually about their existence:
 
 Since version `0.12.3` (2023-04-26) kart provides the command `kart add-dataset`. This command tells kart to track layers that are present in the geopackage, but that were not imported through `kart import`. This command is mentioned in a [github issue](https://github.com/koordinates/kart/issues/830), but it is not documented yet in the official documentation at the time of writing (2023-10-15), thus we put here a quick reference to document its existence. 
@@ -247,13 +247,21 @@ Styles saved in this way are usually saved in a `layer_styles` table inside the 
 By default, you will be prompted to insert a commit message inside a terminal text editor. Which text editor this will be is dependent on your machine, OS, and configuration. If you have set the `$VISUAL` or `$EDITOR` variables in your shell, then you will know what will be opened.
 If not, you will either be put inside nano/emacs or vi/vim.
 
-With some possible differences, the interface will be like this for vi/vim:
+<details>
+<summary>With some possible differences, the interface will be like this for vi/vim:
+</summary>
 
-![vi_interface](/images/vi_interface.png)
+![vi_interface](https://github.com/UnitoAssyrianGovernance/.github/blob/main/wiki_img/vi_interface.png)
 
-And like this for nano/emacs:
+</details>
 
-![vi_interface](/images/nano_interface.png)
+<details>
+<summary>And like this for nano/emacs:
+</summary>
+
+![vi_interface](https://github.com/UnitoAssyrianGovernance/.github/blob/main/wiki_img/nano_interface.png)
+
+</details>
 
 In nano, start typing at the top of the top of the file. When you are finished, the menu at the bottom should tell you how to quit and save. Press ctrl+x (the `^` means ctrl) to exit. When asked to save the buffer, press `y` to confirm.
 
